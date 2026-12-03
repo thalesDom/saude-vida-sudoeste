@@ -86,6 +86,12 @@ tailwind.config = { theme: { extend: {
   .nivel { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
   .nivel:hover { transform: translateY(-4px); box-shadow: 0 34px 60px -36px rgba(5,11,61,.45); }
 
+  /* celular: categorias em sanfona, níveis em carrossel */
+  .cat-toggle .chev { transition: transform .4s cubic-bezier(.2,.8,.2,1), background-color .3s, color .3s; }
+  .cat-sec.aberta .cat-toggle .chev { transform: rotate(180deg); background: #050B3D; color: #fff; border-color: #050B3D; }
+  @media (max-width: 1023px) { .cat-sec:not(.aberta) .cat-corpo { display: none; } .cat-sec.aberta .cat-corpo { animation: entra .5s cubic-bezier(.2,.8,.2,1) both; } }
+  .carrossel { scrollbar-width: none; scroll-padding-inline: 20px; } .carrossel::-webkit-scrollbar { display: none; }
+
   /* painel lateral */
   dialog { position: fixed; inset: 0 0 0 auto; border: 0; padding: 0; margin: 0; height: 100dvh; max-height: 100dvh; width: min(560px, 100vw); max-width: 100vw; background: transparent; }
   dialog::backdrop { background: rgba(3,7,39,.42); backdrop-filter: blur(4px); }
@@ -140,7 +146,7 @@ tailwind.config = { theme: { extend: {
 <!-- ============ HERO ============ -->
 <section id="inicio" class="relative overflow-hidden">
   <div class="pointer-events-none absolute -top-40 -right-40 h-[560px] w-[560px] rounded-full bg-coral-100/70 blur-3xl" aria-hidden="true"></div>
-  <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pt-28 pb-14 lg:pt-40 lg:pb-20 grid lg:grid-cols-[1.08fr_.92fr] gap-12 lg:gap-16 items-center">
+  <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pt-28 pb-12 lg:pt-40 lg:pb-20 grid lg:grid-cols-[1.08fr_.92fr] gap-10 lg:gap-16 items-center">
     <div>
       <p class="rv eyebrow text-coral-700 flex items-center gap-3"><span class="h-px w-8 bg-coral-700/60" aria-hidden="true"></span>Atendimento em casa · Vitória da Conquista</p>
       <h1 class="rv mt-6 text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] font-semibold text-marinho-900" style="--d:.06s">Cuidado de saúde<br><span class="it text-coral-700">no conforto</span> do lar.</h1>
@@ -156,39 +162,39 @@ tailwind.config = { theme: { extend: {
       </ul>
     </div>
 
-    <div class="relative mx-auto w-full max-w-[440px] lg:max-w-none">
-      <div class="rv relative ml-auto w-[86%] aspect-[4/5] overflow-hidden sombra" style="border-radius: 999px 999px 32px 32px; --d:.18s">
+    <div class="relative mx-auto w-full max-w-[440px] lg:max-w-none pb-8 sm:pb-0">
+      <div class="rv relative ml-auto w-full sm:w-[86%] aspect-[5/4] sm:aspect-[4/5] overflow-hidden sombra" style="border-radius: 999px 999px 32px 32px; --d:.18s">
         <img src="assets/hero-medico.jpg" alt="Médico auscultando uma paciente durante o atendimento" class="absolute inset-0 h-full w-full object-cover" style="object-position: 74% 50%" width="1200" height="1600" fetchpriority="high">
       </div>
       <div class="flutua absolute left-0 top-[16%] hidden sm:flex rounded-2xl bg-white/95 backdrop-blur px-4 py-3.5 sombra items-center gap-3 max-w-[230px]" style="--d:.4s">
         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-coral-50 text-coral-700"><i data-lucide="house-heart" class="h-5 w-5" aria-hidden="true"></i></span>
         <p class="text-sm leading-snug text-tinta-suave"><span class="block font-display font-semibold text-marinho-900 text-base">Equipe em casa</span>médico, enfermagem e terapias</p>
       </div>
-      <div class="flutua absolute left-[6%] bottom-[8%] rounded-2xl bg-marinho-900 text-white px-5 py-4 sombra max-w-[250px] on-dark" style="--d:1.4s">
-        <p class="it text-[1.35rem] leading-snug">“Cuidar de quem sempre cuidou de você também é uma forma de amor.”</p>
+      <div class="flutua absolute left-4 bottom-0 sm:left-[6%] sm:bottom-[8%] rounded-2xl bg-marinho-900 text-white px-4 py-3 sm:px-5 sm:py-4 sombra max-w-[250px] on-dark" style="--d:1.4s">
+        <p class="it text-[1.1rem] sm:text-[1.35rem] leading-snug">“Cuidar de quem sempre cuidou de você também é uma forma de amor.”</p>
       </div>
     </div>
   </div>
 
   <!-- duas portas -->
-  <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pb-16 lg:pb-24 grid md:grid-cols-2 gap-4">
-    <button type="button" data-tipo="internacao" aria-pressed="false" class="porta rv group relative text-left rounded-[28px] border border-linha bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5" style="--d:.05s">
-      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-coral-50 text-coral-700"><i data-lucide="house-plus" class="h-6 w-6" aria-hidden="true"></i></span>
+  <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pb-14 lg:pb-24 grid md:grid-cols-2 gap-3 sm:gap-4">
+    <button type="button" data-tipo="internacao" aria-pressed="false" class="porta rv group relative text-left rounded-[28px] border border-linha bg-white p-5 pr-16 sm:p-8 flex flex-col sm:flex-row items-start gap-5" style="--d:.05s">
+      <span class="hidden sm:grid h-14 w-14 shrink-0 place-items-center rounded-full bg-coral-50 text-coral-700"><i data-lucide="house-plus" class="h-6 w-6" aria-hidden="true"></i></span>
       <span class="flex-1">
         <span class="eyebrow block text-tinta-suave">Cuidado contínuo</span>
-        <span class="mt-2 block font-display font-semibold text-2xl sm:text-[1.7rem] text-marinho-900 leading-tight">Internação domiciliar</span>
-        <span class="mt-2 block text-tinta-suave leading-relaxed">Plantão de enfermagem, cuidado integral, programas para idosos e cuidados paliativos.</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-[1.7rem] text-marinho-900 leading-tight">Internação domiciliar</span>
+        <span class="mt-1.5 sm:mt-2 block text-[15px] sm:text-base text-tinta-suave leading-relaxed">Plantão de enfermagem, cuidado integral, programas para idosos e cuidados paliativos.</span>
       </span>
-      <span class="seta absolute right-6 top-6 sm:static grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha text-marinho-900"><i data-lucide="arrow-right" class="h-5 w-5" aria-hidden="true"></i></span>
+      <span class="seta absolute right-5 top-5 sm:static grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha text-marinho-900"><i data-lucide="arrow-right" class="h-5 w-5" aria-hidden="true"></i></span>
     </button>
-    <button type="button" data-tipo="assistencia" aria-pressed="false" class="porta rv group relative text-left rounded-[28px] border border-linha bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5" style="--d:.12s">
-      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#EAF4FB] text-marinho-800"><i data-lucide="stethoscope" class="h-6 w-6" aria-hidden="true"></i></span>
+    <button type="button" data-tipo="assistencia" aria-pressed="false" class="porta rv group relative text-left rounded-[28px] border border-linha bg-white p-5 pr-16 sm:p-8 flex flex-col sm:flex-row items-start gap-5" style="--d:.12s">
+      <span class="hidden sm:grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#EAF4FB] text-marinho-800"><i data-lucide="stethoscope" class="h-6 w-6" aria-hidden="true"></i></span>
       <span class="flex-1">
         <span class="eyebrow block text-tinta-suave">Atendimentos pontuais</span>
-        <span class="mt-2 block font-display font-semibold text-2xl sm:text-[1.7rem] text-marinho-900 leading-tight">Assistência domiciliar</span>
-        <span class="mt-2 block text-tinta-suave leading-relaxed">Medicação, curativos, visita médica, fisioterapia, nutrição e adaptação da casa.</span>
+        <span class="mt-2 block font-display font-semibold text-xl sm:text-[1.7rem] text-marinho-900 leading-tight">Assistência domiciliar</span>
+        <span class="mt-1.5 sm:mt-2 block text-[15px] sm:text-base text-tinta-suave leading-relaxed">Medicação, curativos, visita médica, fisioterapia, nutrição e adaptação da casa.</span>
       </span>
-      <span class="seta absolute right-6 top-6 sm:static grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha text-marinho-900"><i data-lucide="arrow-right" class="h-5 w-5" aria-hidden="true"></i></span>
+      <span class="seta absolute right-5 top-5 sm:static grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha text-marinho-900"><i data-lucide="arrow-right" class="h-5 w-5" aria-hidden="true"></i></span>
     </button>
   </div>
 </section>
@@ -221,7 +227,7 @@ tailwind.config = { theme: { extend: {
     </div>
   </div>
 
-  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pb-20 lg:pb-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pb-14 lg:pb-28">
     <div class="pt-6 flex flex-wrap items-center justify-between gap-3">
       <p id="status" class="text-sm text-tinta-suave" aria-live="polite"></p>
       <button id="limpar" type="button" class="hidden inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-marinho-900"><i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>Limpar filtros</button>
@@ -239,7 +245,7 @@ tailwind.config = { theme: { extend: {
 
 <!-- ============ PLANOS ============ -->
 <section id="planos" class="bg-white border-t border-linha">
-  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
     <div class="grid lg:grid-cols-[1fr_auto] gap-6 items-end">
       <div>
         <p class="rv eyebrow text-coral-700 flex items-center gap-3"><span class="h-px w-8 bg-coral-700/60" aria-hidden="true"></span>Cartão Saúde e Vida</p>
@@ -247,29 +253,29 @@ tailwind.config = { theme: { extend: {
       </div>
       <p class="rv max-w-[40ch] text-tinta-suave leading-relaxed" style="--d:.12s">Descontos em consultas e exames nas quatro modalidades. Os planos Sênior e Home Care foram pensados para famílias que cuidam de idosos e de quem precisa de apoio em casa.</p>
     </div>
-    <div class="mt-12 grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-      <article class="nivel rv relative flex flex-col rounded-[28px] p-7 bg-white border border-linha">
+    <div class="carrossel mt-10 sm:mt-12 flex sm:grid sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 overflow-x-auto sm:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0 pb-2">
+      <article class="nivel rv relative flex flex-col w-[82%] shrink-0 snap-center sm:w-auto rounded-[28px] p-6 sm:p-7 bg-white border border-linha">
         <div class="flex items-center justify-between gap-3"><p class="it text-[1.6rem] leading-none whitespace-nowrap text-coral-700">Individual</p></div>
         <p class="mt-5 font-display font-semibold text-[2.2rem] leading-none">R$&nbsp;35,00<span class="text-base font-medium text-tinta-suave"> /mês</span></p>
         <p class="mt-4 leading-relaxed text-tinta-suave">Para quem deseja descontos em consultas e exames.</p>
         <ul class="mt-5 pt-5 border-t border-linha space-y-2.5 text-[15px] flex-1"><li class="flex gap-3"><i data-lucide="check" class="h-[18px] w-[18px] mt-0.5 shrink-0 text-coral-700" aria-hidden="true"></i><span>Somente o titular</span></li><li class="flex gap-3"><i data-lucide="check" class="h-[18px] w-[18px] mt-0.5 shrink-0 text-coral-700" aria-hidden="true"></i><span>Descontos em consultas e exames</span></li></ul>
         <a href="https://wa.me/5577991710040?text=Ol%C3%A1%21%20Quero%20o%20Cart%C3%A3o%20Sa%C3%BAde%20e%20Vida%20%E2%80%94%20plano%20Individual%20%28R%24%2035%2C00/m%C3%AAs%29." target="_blank" rel="noopener" class="btn mt-7 inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-full font-bold text-[15px] bg-marinho-900 hover:bg-marinho-700 text-white">Quero o Individual</a>
       </article>
-      <article class="nivel rv relative flex flex-col rounded-[28px] p-7 bg-white border border-linha">
+      <article class="nivel rv relative flex flex-col w-[82%] shrink-0 snap-center sm:w-auto rounded-[28px] p-6 sm:p-7 bg-white border border-linha">
         <div class="flex items-center justify-between gap-3"><p class="it text-[1.6rem] leading-none whitespace-nowrap text-coral-700">Familiar</p></div>
         <p class="mt-5 font-display font-semibold text-[2.2rem] leading-none">R$&nbsp;50,00<span class="text-base font-medium text-tinta-suave"> /mês</span></p>
         <p class="mt-4 leading-relaxed text-tinta-suave">Para o titular e a família economizarem no cuidado com a saúde.</p>
         <ul class="mt-5 pt-5 border-t border-linha space-y-2.5 text-[15px] flex-1"><li class="flex gap-3"><i data-lucide="check" class="h-[18px] w-[18px] mt-0.5 shrink-0 text-coral-700" aria-hidden="true"></i><span>Titular + até 4 dependentes</span></li><li class="flex gap-3"><i data-lucide="check" class="h-[18px] w-[18px] mt-0.5 shrink-0 text-coral-700" aria-hidden="true"></i><span>Descontos em consultas e exames</span></li></ul>
         <a href="https://wa.me/5577991710040?text=Ol%C3%A1%21%20Quero%20o%20Cart%C3%A3o%20Sa%C3%BAde%20e%20Vida%20%E2%80%94%20plano%20Familiar%20%28R%24%2050%2C00/m%C3%AAs%29." target="_blank" rel="noopener" class="btn mt-7 inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-full font-bold text-[15px] bg-marinho-900 hover:bg-marinho-700 text-white">Quero o Familiar</a>
       </article>
-      <article class="nivel rv relative flex flex-col rounded-[28px] p-7 bg-white border border-linha">
+      <article class="nivel rv relative flex flex-col w-[82%] shrink-0 snap-center sm:w-auto rounded-[28px] p-6 sm:p-7 bg-white border border-linha">
         <div class="flex items-center justify-between gap-3"><p class="it text-[1.6rem] leading-none whitespace-nowrap text-coral-700">Sênior</p></div>
         <p class="mt-5 font-display font-semibold text-[2.2rem] leading-none">R$&nbsp;99,00<span class="text-base font-medium text-tinta-suave"> /mês</span></p>
         <p class="mt-4 leading-relaxed text-tinta-suave">Para a terceira idade e famílias que querem atenção ampliada ao idoso.</p>
         <ul class="mt-5 pt-5 border-t border-linha space-y-2.5 text-[15px] flex-1"><li class="flex gap-3"><i data-lucide="check" class="h-[18px] w-[18px] mt-0.5 shrink-0 text-coral-700" aria-hidden="true"></i><span>Descontos maiores em consultas e exames</span></li><li class="flex gap-3"><i data-lucide="check" class="h-[18px] w-[18px] mt-0.5 shrink-0 text-coral-700" aria-hidden="true"></i><span>Condições especiais nos serviços em casa</span></li></ul>
         <a href="https://wa.me/5577991710040?text=Ol%C3%A1%21%20Quero%20o%20Cart%C3%A3o%20Sa%C3%BAde%20e%20Vida%20%E2%80%94%20plano%20S%C3%AAnior%20%28R%24%2099%2C00/m%C3%AAs%29." target="_blank" rel="noopener" class="btn mt-7 inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-full font-bold text-[15px] bg-marinho-900 hover:bg-marinho-700 text-white">Quero o Sênior</a>
       </article>
-      <article class="nivel rv relative flex flex-col rounded-[28px] p-7 bg-marinho-900 text-white on-dark">
+      <article class="nivel rv relative flex flex-col w-[82%] shrink-0 snap-center sm:w-auto rounded-[28px] p-6 sm:p-7 bg-marinho-900 text-white on-dark">
         <div class="flex items-center justify-between gap-3"><p class="it text-[1.6rem] leading-none whitespace-nowrap text-coral-400">Home Care</p><span class="eyebrow whitespace-nowrap rounded-full bg-coral-500 text-marinho-900 px-2.5 py-1.5 !tracking-[.08em] text-[10px]">Mais completo</span></div>
         <p class="mt-5 font-display font-semibold text-[2.2rem] leading-none">R$&nbsp;149,90<span class="text-base font-medium text-white/60"> /mês</span></p>
         <p class="mt-4 leading-relaxed text-white/75">Para quem precisa ou quer organizar a assistência e os cuidados no domicílio.</p>
@@ -277,27 +283,28 @@ tailwind.config = { theme: { extend: {
         <a href="https://wa.me/5577991710040?text=Ol%C3%A1%21%20Quero%20o%20Cart%C3%A3o%20Sa%C3%BAde%20e%20Vida%20%E2%80%94%20plano%20Home%20Care%20%28R%24%20149%2C90/m%C3%AAs%29." target="_blank" rel="noopener" class="btn mt-7 inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-full font-bold text-[15px] bg-coral-500 hover:bg-coral-400 text-marinho-900">Quero o Home Care</a>
       </article>
     </div>
-    <p class="mt-8 text-sm text-tinta-suave">A mensalidade corresponde à associação ao Cartão Saúde e Vida e não inclui automaticamente os serviços desta página.</p>
+    <p class="sm:hidden mt-3 flex items-center gap-2 text-sm text-tinta-suave"><i data-lucide="move-horizontal" class="h-4 w-4" aria-hidden="true"></i>Deslize para ver os 4 planos</p>
+    <p class="mt-6 sm:mt-8 text-sm text-tinta-suave">A mensalidade corresponde à associação ao Cartão Saúde e Vida e não inclui automaticamente os serviços desta página.</p>
   </div>
 </section>
 
 <!-- ============ COMO CONTRATAR ============ -->
 <section id="como-contratar" class="bg-white border-t border-linha">
-  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
     <p class="rv eyebrow text-coral-700 flex items-center gap-3"><span class="h-px w-8 bg-coral-700/60" aria-hidden="true"></span>Como contratar</p>
     <h2 class="rv mt-5 max-w-[20ch] text-[2.1rem] sm:text-5xl font-semibold text-marinho-900 leading-[1.05]" style="--d:.06s">Simples, do primeiro contato <span class="it text-coral-700">à primeira visita.</span></h2>
-    <ol class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-      <li class="rv border-t border-marinho-900 pt-6"><span class="it text-4xl text-coral-700">01</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Escolha o serviço</h3><p class="mt-2 text-tinta-suave leading-relaxed">Encontre o atendimento nesta página ou descreva a necessidade para um consultor.</p></li>
-      <li class="rv border-t border-linha pt-6" style="--d:.08s"><span class="it text-4xl text-coral-700">02</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Peça o orçamento</h3><p class="mt-2 text-tinta-suave leading-relaxed">Pelo WhatsApp, com a mensagem já preenchida com o nome do serviço.</p></li>
-      <li class="rv border-t border-linha pt-6" style="--d:.16s"><span class="it text-4xl text-coral-700">03</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Confira as condições</h3><p class="mt-2 text-tinta-suave leading-relaxed">O que está incluso, a disponibilidade e se é preciso uma avaliação antes.</p></li>
-      <li class="rv border-t border-linha pt-6" style="--d:.24s"><span class="it text-4xl text-coral-700">04</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Confirme e agende</h3><p class="mt-2 text-tinta-suave leading-relaxed">O profissional vai até a residência no dia e horário combinados.</p></li>
+    <ol class="mt-10 sm:mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 sm:gap-y-10">
+      <li class="rv border-t border-marinho-900 pt-5 sm:pt-6 grid grid-cols-[3.25rem_1fr] sm:block"><span class="it text-3xl sm:text-4xl text-coral-700 row-span-2 leading-none">01</span><h3 class="sm:mt-4 font-display font-semibold text-lg sm:text-xl text-marinho-900">Escolha o serviço</h3><p class="mt-2 text-tinta-suave leading-relaxed">Encontre o atendimento nesta página ou descreva a necessidade para um consultor.</p></li>
+      <li class="rv border-t border-linha pt-5 sm:pt-6 grid grid-cols-[3.25rem_1fr] sm:block" style="--d:.08s"><span class="it text-3xl sm:text-4xl text-coral-700 row-span-2 leading-none">02</span><h3 class="sm:mt-4 font-display font-semibold text-lg sm:text-xl text-marinho-900">Peça o orçamento</h3><p class="mt-2 text-tinta-suave leading-relaxed">Pelo WhatsApp, com a mensagem já preenchida com o nome do serviço.</p></li>
+      <li class="rv border-t border-linha pt-5 sm:pt-6 grid grid-cols-[3.25rem_1fr] sm:block" style="--d:.16s"><span class="it text-3xl sm:text-4xl text-coral-700 row-span-2 leading-none">03</span><h3 class="sm:mt-4 font-display font-semibold text-lg sm:text-xl text-marinho-900">Confira as condições</h3><p class="mt-2 text-tinta-suave leading-relaxed">O que está incluso, a disponibilidade e se é preciso uma avaliação antes.</p></li>
+      <li class="rv border-t border-linha pt-5 sm:pt-6 grid grid-cols-[3.25rem_1fr] sm:block" style="--d:.24s"><span class="it text-3xl sm:text-4xl text-coral-700 row-span-2 leading-none">04</span><h3 class="sm:mt-4 font-display font-semibold text-lg sm:text-xl text-marinho-900">Confirme e agende</h3><p class="mt-2 text-tinta-suave leading-relaxed">O profissional vai até a residência no dia e horário combinados.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- ============ AVISOS + CTA ============ -->
 <section id="informacoes" class="bg-marfim border-t border-linha">
-  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-20 lg:py-24 grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start">
     <div class="rv">
       <h2 class="font-display font-semibold text-2xl text-marinho-900">Informações importantes</h2>
       <ul class="mt-6 divide-y divide-linha border-y border-linha text-tinta-suave leading-relaxed">
@@ -596,7 +603,7 @@ tailwind.config = { theme: { extend: {
 
   const nivel = (s, i, todos) => {
     const top = s.top;
-    return `<article class="nivel entra relative flex flex-col rounded-[28px] p-7 sm:p-8 ${top ? 'bg-marinho-900 text-white on-dark' : 'bg-white border border-linha'}" style="--d:${i * .07}s">
+    return `<article class="nivel entra relative flex flex-col w-[84%] shrink-0 snap-center md:w-auto rounded-[28px] p-6 sm:p-8 ${top ? 'bg-marinho-900 text-white on-dark' : 'bg-white border border-linha'}" style="--d:${i * .07}s">
       <div class="flex items-center justify-between gap-3"><p class="it text-[1.7rem] leading-none ${top ? 'text-coral-400' : 'text-coral-700'}">${esc(s.nivel)}</p>${top ? `<span class="eyebrow whitespace-nowrap rounded-full bg-coral-500 text-marinho-900 px-2.5 py-1.5 !tracking-[.08em] text-[10px]">Mais completo</span>` : ''}</div>
       <h4 class="mt-3 font-display font-semibold text-2xl leading-tight">${esc(s.nome)}</h4>
       <p class="mt-3 leading-relaxed ${top ? 'text-white/75' : 'text-tinta-suave'}">${esc(s.resumo)}</p>
@@ -618,25 +625,44 @@ tailwind.config = { theme: { extend: {
       <span class="seta hidden min-[480px]:grid h-10 w-10 place-items-center rounded-full border border-linha text-marinho-900">${ico('arrow-right', 'h-[18px] w-[18px]')}</span>
     </button></li>`;
 
+  const abertas = new Set(['enfermagem']);
+  lista.addEventListener('click', e => {
+    const t = e.target.closest('.cat-toggle'); if (!t) return;
+    const sec = t.closest('.cat-sec'), on = !sec.classList.contains('aberta');
+    sec.classList.toggle('aberta', on); t.setAttribute('aria-expanded', on);
+    on ? abertas.add(sec.dataset.sec) : abertas.delete(sec.dataset.sec);
+    if (on) { const y = sec.getBoundingClientRect().top; if (y < 80) scrollBy({ top: y - 150, behavior: reduz ? 'auto' : 'smooth' }); }
+  });
   function render() {
     const achados = S.filter(s => (cat === 'todas' || s.cat === cat) && (!tipo || s.tipo === tipo) &&
       (!termo || termo.split(/\s+/).every(p => norm([s.nome, s.nivel, s.resumo, s.texto, ...(s.inclui || [])].join(' ')).includes(p))));
     const grupos = CATS.map((c, n) => ({ c, n, itens: achados.filter(s => s.cat === c.id) })).filter(g => g.itens.length);
+    const tudoAberto = cat !== 'todas' || tipo || termo;
     lista.innerHTML = grupos.map(({ c, n, itens }) => {
       const niveis = itens.filter(s => s.nivel), rest = itens.filter(s => !s.nivel);
-      const largo = niveis.length > 0;
-      return `<section class="grid ${largo ? 'gap-8' : 'lg:grid-cols-[300px_1fr] gap-6 lg:gap-14'} py-12 lg:py-16 border-b border-linha last:border-0" aria-labelledby="cat-${c.id}">
-        <header class="${largo ? 'lg:grid lg:grid-cols-[300px_1fr] lg:gap-14 lg:items-end' : 'lg:sticky lg:top-44 self-start'}">
-          <div>
-          <p class="it text-2xl text-coral-700">${String(n + 1).padStart(2, '0')}</p>
-          <h3 id="cat-${c.id}" class="mt-2 font-display font-semibold text-[1.75rem] leading-[1.1] text-marinho-900">${esc(c.titulo)}</h3>
-          ${largo ? '</div><div>' : ''}
-          <p class="mt-3 text-tinta-suave leading-relaxed max-w-[52ch]">${esc(c.desc)}</p>
-          <p class="mt-4 text-sm font-semibold text-marinho-900/60">${itens.length} ${itens.length === 1 ? 'serviço' : 'serviços'}</p>
+      const largo = niveis.length > 0, aberta = tudoAberto || abertas.has(c.id), num = String(n + 1).padStart(2, '0');
+      const qtd = `${itens.length} ${itens.length === 1 ? 'serviço' : 'serviços'}`;
+      return `<section data-sec="${c.id}" class="cat-sec ${aberta ? 'aberta' : ''} grid ${largo ? 'lg:gap-8' : 'lg:grid-cols-[300px_1fr] lg:gap-14'} lg:py-16 border-b border-linha last:border-0" aria-labelledby="cat-${c.id}">
+        <header class="${largo ? '' : 'lg:sticky lg:top-44 self-start'}">
+          <button type="button" class="cat-toggle lg:hidden w-full flex items-center gap-4 py-5 text-left" aria-expanded="${aberta}" aria-controls="corpo-${c.id}">
+            <span class="it text-xl text-coral-700 w-7 shrink-0">${num}</span>
+            <span class="min-w-0 flex-1"><span class="block font-display font-semibold text-[1.2rem] leading-tight text-marinho-900">${esc(c.titulo)}</span><span class="mt-0.5 block text-sm text-tinta-suave">${qtd}</span></span>
+            <span class="chev grid h-10 w-10 shrink-0 place-items-center rounded-full border border-linha bg-white text-marinho-900">${ico('chevron-down', 'h-[18px] w-[18px]')}</span>
+          </button>
+          <div class="${largo ? 'hidden lg:grid lg:grid-cols-[300px_1fr] lg:gap-14 lg:items-end' : 'hidden lg:block'}">
+            <div>
+              <p class="it text-2xl text-coral-700">${num}</p>
+              <h3 id="cat-${c.id}" class="mt-2 font-display font-semibold text-[1.75rem] leading-[1.1] text-marinho-900">${esc(c.titulo)}</h3>
+            ${largo ? '</div><div>' : ''}
+              <p class="mt-3 text-tinta-suave leading-relaxed max-w-[52ch]">${esc(c.desc)}</p>
+              <p class="mt-4 text-sm font-semibold text-marinho-900/60">${qtd}</p>
+            </div>
           </div>
         </header>
-        <div class="min-w-0">
-          ${niveis.length ? `<div class="grid ${niveis.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4">${niveis.map(nivel).join('')}</div>` : ''}
+        <div id="corpo-${c.id}" class="cat-corpo min-w-0 pb-8 lg:pb-0">
+          <p class="lg:hidden mb-5 text-[15px] text-tinta-suave leading-relaxed">${esc(c.desc)}</p>
+          ${niveis.length ? `<div class="carrossel flex md:grid ${niveis.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-5 px-5 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 pb-2">${niveis.map(nivel).join('')}</div>
+            <p class="md:hidden mt-2 flex items-center gap-2 text-sm text-tinta-suave">${ico('move-horizontal', 'h-4 w-4')}Deslize para comparar os níveis</p>` : ''}
           ${rest.length ? `<ul class="${niveis.length ? 'mt-6 lg:ml-[354px]' : ''} divide-y divide-linha border-y border-linha">${rest.map(linha).join('')}</ul>` : ''}
         </div>
       </section>`;
