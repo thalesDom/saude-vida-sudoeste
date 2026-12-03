@@ -118,7 +118,7 @@ tailwind.config = { theme: { extend: {
       <a data-spy="contato" class="spy px-4 py-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors" href="#contato">Contato</a>
     </nav>
     <div class="flex items-center gap-1.5">
-      <a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center gap-2 min-h-11 px-5 sm:px-6 rounded-full bg-coral-500 hover:bg-coral-400 text-marinho-900 font-bold text-[15px]"><i data-lucide="message-circle" class="h-[18px] w-[18px]" aria-hidden="true"></i>Solicitar orçamento</a>
+      <a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center gap-2 min-h-11 px-4 sm:px-6 rounded-full bg-coral-500 hover:bg-coral-400 text-marinho-900 font-bold text-[15px]"><i data-lucide="message-circle" class="h-[18px] w-[18px]" aria-hidden="true"></i><span class="hidden min-[400px]:inline">Solicitar orçamento</span><span class="min-[400px]:hidden">Orçamento</span></a>
       <button id="menu-btn" class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu"><i data-lucide="menu" class="h-6 w-6" aria-hidden="true"></i></button>
     </div>
   </div>
@@ -147,10 +147,10 @@ tailwind.config = { theme: { extend: {
         <a href="#servicos" class="btn inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full bg-marinho-900 hover:bg-marinho-700 text-white font-bold">Ver os serviços<i data-lucide="arrow-down" class="h-5 w-5" aria-hidden="true"></i></a>
         <a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full border border-marinho-900/20 hover:border-marinho-900 text-marinho-900 font-bold bg-white/60"><i data-lucide="message-circle" class="h-5 w-5 text-zap" aria-hidden="true"></i>Falar com um consultor</a>
       </div>
-      <ul class="rv mt-10 grid grid-cols-3 max-w-md divide-x divide-linha border-y border-linha text-sm text-tinta-suave" style="--d:.3s">
-        <li class="py-4 pr-3"><i data-lucide="footprints" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">Sem deslocamento</span></li>
-        <li class="py-4 px-3"><i data-lucide="clock-4" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">No horário combinado</span></li>
-        <li class="py-4 pl-3"><i data-lucide="badge-check" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">Profissionais habilitados</span></li>
+      <ul class="rv mt-10 grid grid-cols-3 max-w-md divide-x divide-linha border-y border-linha text-[13px] sm:text-sm text-tinta-suave" style="--d:.3s">
+        <li class="py-4 pr-2 sm:pr-3"><i data-lucide="footprints" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">Sem deslocamento</span></li>
+        <li class="py-4 px-2 sm:px-3"><i data-lucide="clock-4" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">No horário combinado</span></li>
+        <li class="py-4 pl-2 sm:pl-3"><i data-lucide="badge-check" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">Profissionais habilitados</span></li>
       </ul>
     </div>
 
@@ -158,7 +158,7 @@ tailwind.config = { theme: { extend: {
       <div class="rv relative ml-auto w-[86%] aspect-[4/5] overflow-hidden sombra" style="border-radius: 999px 999px 32px 32px; --d:.18s">
         <img src="assets/hero-medico.jpg" alt="Médico auscultando uma paciente durante o atendimento" class="absolute inset-0 h-full w-full object-cover" style="object-position: 74% 50%" width="1200" height="1600" fetchpriority="high">
       </div>
-      <div class="flutua absolute left-0 top-[16%] rounded-2xl bg-white/95 backdrop-blur px-4 py-3.5 sombra flex items-center gap-3 max-w-[230px]" style="--d:.4s">
+      <div class="flutua absolute left-0 top-[16%] hidden sm:flex rounded-2xl bg-white/95 backdrop-blur px-4 py-3.5 sombra items-center gap-3 max-w-[230px]" style="--d:.4s">
         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-coral-50 text-coral-700"><i data-lucide="house-heart" class="h-5 w-5" aria-hidden="true"></i></span>
         <p class="text-sm leading-snug text-tinta-suave"><span class="block font-display font-semibold text-marinho-900 text-base">Equipe em casa</span>médico, enfermagem e terapias</p>
       </div>
@@ -563,13 +563,13 @@ tailwind.config = { theme: { extend: {
     </article>`;
   };
 
-  const linha = (s, i) => `<li class="entra" style="--d:${Math.min(i, 8) * .04}s"><button type="button" data-serv="${S.indexOf(s)}" class="linha-serv w-full text-left grid grid-cols-[auto_1fr_auto] items-center gap-4 sm:gap-5 py-5 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl">
-      <span class="grid h-12 w-12 place-items-center rounded-full border border-linha bg-white text-coral-700">${ico(s.ico, 'h-5 w-5')}</span>
+  const linha = (s, i) => `<li class="entra" style="--d:${Math.min(i, 8) * .04}s"><button type="button" data-serv="${S.indexOf(s)}" class="linha-serv w-full text-left grid grid-cols-[auto_1fr] min-[480px]:grid-cols-[auto_1fr_auto] items-center gap-4 sm:gap-5 py-5 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl">
+      <span class="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-full border border-linha bg-white text-coral-700">${ico(s.ico, 'h-5 w-5')}</span>
       <span class="min-w-0">
         <span class="nome font-display font-semibold text-[1.15rem] sm:text-xl text-marinho-900 leading-snug pb-0.5">${esc(s.nome)}</span>
         <span class="mt-1 block text-[15px] text-tinta-suave leading-snug">${esc(s.resumo)}</span>
       </span>
-      <span class="seta grid h-10 w-10 place-items-center rounded-full border border-linha text-marinho-900">${ico('arrow-right', 'h-[18px] w-[18px]')}</span>
+      <span class="seta hidden min-[480px]:grid h-10 w-10 place-items-center rounded-full border border-linha text-marinho-900">${ico('arrow-right', 'h-[18px] w-[18px]')}</span>
     </button></li>`;
 
   function render() {
