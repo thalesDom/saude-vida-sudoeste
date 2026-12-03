@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atendimento em casa — Saúde Vida Sudoeste</title>
+<meta name="description" content="Serviços de saúde no domicílio em Vitória da Conquista: enfermagem, visitas médicas, cuidadores, cuidados paliativos, fisioterapia, nutrição, oxigenioterapia e adaptação residencial.">
+<meta name="theme-color" content="#FBF8F4">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: {
+    marinho: { 950: '#030727', 900: '#050B3D', 800: '#0A1250', 700: '#141C5C' },
+    coral: { 50: '#FDF3F1', 100: '#FAE4E0', 400: '#FF8A8A', 500: '#E86F6F', 700: '#BF3F44', 800: '#A63238' },
+    marfim: { DEFAULT: '#FBF8F4', 2: '#F5F0E9' }, linha: '#E9E2D8',
+    ceu: '#8FD3FF', rosa: '#FDF0F0', papel: '#F6F7FB',
+    tinta: { DEFAULT: '#1F2937', suave: '#55606F' }, zap: '#0F7A40'
+  },
+  fontFamily: { display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'], sans: ['Figtree', 'system-ui', 'sans-serif'], serif: ['Fraunces', 'Georgia', 'serif'] }
+}}}
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 150px; scrollbar-gutter: stable; }
+  body { font-family: Figtree, system-ui, sans-serif; color: #1F2937; background: #FBF8F4; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  h1, h2, h3, h4, .font-display { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+  .it { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 300; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid #BF3F44; outline-offset: 3px; border-radius: 10px; }
+  .on-dark :focus-visible { outline-color: #fff; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: #fff; color: #050B3D; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+  .skip:focus { top: 12px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+
+  /* revelar */
+  .js .rv { opacity: 0; transform: translateY(18px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .js .rv.in { opacity: 1; transform: none; }
+  @keyframes flutua { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  .flutua { animation: flutua 6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(15,122,64,.45) } 100% { box-shadow: 0 0 0 18px rgba(15,122,64,0) } }
+  .zap-pulso { animation: pulso 2.6s ease-out infinite; }
+
+  .btn { white-space: nowrap; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, background-color .3s, color .3s, border-color .3s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .sombra { box-shadow: 0 1px 0 rgba(5,11,61,.03), 0 18px 40px -28px rgba(5,11,61,.28); }
+
+  /* portas */
+  .porta { transition: border-color .4s, box-shadow .4s, transform .4s cubic-bezier(.2,.8,.2,1); }
+  .porta:hover { transform: translateY(-3px); border-color: rgba(5,11,61,.25); box-shadow: 0 24px 50px -30px rgba(5,11,61,.35); }
+  .porta .seta, .linha-serv .seta { transition: transform .4s cubic-bezier(.2,.8,.2,1), background-color .3s, color .3s, border-color .3s; }
+  .porta:hover .seta, .linha-serv:hover .seta { background: #050B3D; color: #fff; border-color: #050B3D; transform: rotate(-45deg); }
+  .porta[aria-pressed=true] { border-color: #050B3D; box-shadow: inset 0 0 0 1px #050B3D; }
+
+  /* barra de filtros */
+  #barra { transition: top .5s cubic-bezier(.2,.8,.2,1); }
+  .trilho { scrollbar-width: none; scroll-padding-inline: 20px; }
+  .mask-x { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 88%, transparent 100%); }
+  @media (min-width: 1280px) { .mask-x { -webkit-mask-image: none; mask-image: none; } } .trilho::-webkit-scrollbar { display: none; }
+  .spy.ativo { background: rgba(255,255,255,.14); color: #fff; }
+  .aba { position: relative; color: #55606F; transition: color .3s; }
+  .aba:hover { color: #050B3D; }
+  .aba[aria-pressed=true] { color: #050B3D; }
+  .aba sup { font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 12px; color: #BF3F44; opacity: .0; transition: opacity .3s; margin-left: 3px; }
+  .aba[aria-pressed=true] sup, .aba:hover sup { opacity: 1; }
+  #indicador { position: absolute; bottom: -1px; left: 0; height: 2px; border-radius: 2px; background: #BF3F44; transition: transform .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .tem-mais { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 85%, transparent 100%); mask-image: linear-gradient(90deg, #000 0, #000 85%, transparent 100%); }
+  .busca-caixa { opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1), visibility .3s; }
+  .busca-caixa.aberta { opacity: 1; visibility: visible; transform: none; }
+
+  /* linhas de serviço */
+  .linha-serv { transition: background-color .35s; }
+  .linha-serv:hover { background: #fff; }
+  .linha-serv .nome { background-image: linear-gradient(#BF3F44, #BF3F44); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .5s cubic-bezier(.2,.8,.2,1); }
+  .linha-serv:hover .nome { background-size: 100% 1px; }
+  .entra { animation: entra .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  @keyframes entra { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+  .nivel { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
+  .nivel:hover { transform: translateY(-4px); box-shadow: 0 34px 60px -36px rgba(5,11,61,.45); }
+
+  /* painel lateral */
+  dialog { position: fixed; inset: 0 0 0 auto; border: 0; padding: 0; margin: 0; height: 100dvh; max-height: 100dvh; width: min(560px, 100vw); max-width: 100vw; background: transparent; }
+  dialog::backdrop { background: rgba(3,7,39,.42); backdrop-filter: blur(4px); }
+  dialog[open] .painel { animation: desliza .55s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes desliza { from { transform: translateX(40px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .rv { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a href="#conteudo" class="skip">Ir para o conteúdo</a>
+
+<!-- ============ HEADER ============ -->
+<header id="topo" class="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 transition-transform duration-500">
+  <div class="on-dark mx-auto max-w-6xl rounded-full bg-marinho-900/85 backdrop-blur-xl border border-white/10 text-white pl-3 pr-2 h-14 sm:h-16 flex items-center justify-between gap-3 shadow-[0_20px_40px_-24px_rgba(5,11,61,.6)]">
+    <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Saúde Vida Sudoeste — início">
+      <img src="assets/logo.png" alt="" width="40" height="40" class="h-10 w-10 rounded-full">
+      <span class="font-display font-bold text-lg leading-none hidden sm:block">Saúde Vida <span class="text-coral-500">Sudoeste</span></span>
+    </a>
+    <nav aria-label="Seções da página" class="hidden lg:flex items-center gap-0.5 text-[15px] font-medium">
+      <a data-spy="inicio" class="spy px-4 py-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors" href="#inicio">Início</a>
+      <a data-spy="servicos" class="spy px-4 py-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors" href="#servicos">Serviços</a>
+      <a data-spy="como-contratar" class="spy px-4 py-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors" href="#como-contratar">Como contratar</a>
+      <a data-spy="informacoes" class="spy px-4 py-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors" href="#informacoes">Informações</a>
+      <a data-spy="contato" class="spy px-4 py-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors" href="#contato">Contato</a>
+    </nav>
+    <div class="flex items-center gap-1.5">
+      <a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center gap-2 min-h-11 px-5 sm:px-6 rounded-full bg-coral-500 hover:bg-coral-400 text-marinho-900 font-bold text-[15px]"><i data-lucide="message-circle" class="h-[18px] w-[18px]" aria-hidden="true"></i>Solicitar orçamento</a>
+      <button id="menu-btn" class="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-white/10" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu"><i data-lucide="menu" class="h-6 w-6" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <nav id="menu-mobile" aria-label="Seções da página (celular)" class="on-dark lg:hidden hidden mt-2 mx-auto max-w-6xl rounded-3xl bg-marinho-900/95 backdrop-blur-xl border border-white/15 text-white">
+    <ul class="p-3 text-lg font-display font-semibold">
+      <li><a class="block px-4 py-3.5 rounded-2xl hover:bg-white/10" href="#inicio">Início</a></li>
+      <li><a class="block px-4 py-3.5 rounded-2xl hover:bg-white/10" href="#servicos">Serviços</a></li>
+      <li><a class="block px-4 py-3.5 rounded-2xl hover:bg-white/10" href="#como-contratar">Como contratar</a></li>
+      <li><a class="block px-4 py-3.5 rounded-2xl hover:bg-white/10" href="#informacoes">Informações</a></li>
+      <li><a class="block px-4 py-3.5 rounded-2xl hover:bg-white/10" href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="conteudo">
+
+<!-- ============ HERO ============ -->
+<section id="inicio" class="relative overflow-hidden">
+  <div class="pointer-events-none absolute -top-40 -right-40 h-[560px] w-[560px] rounded-full bg-coral-100/70 blur-3xl" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pt-28 pb-14 lg:pt-40 lg:pb-20 grid lg:grid-cols-[1.08fr_.92fr] gap-12 lg:gap-16 items-center">
+    <div>
+      <p class="rv eyebrow text-coral-700 flex items-center gap-3"><span class="h-px w-8 bg-coral-700/60" aria-hidden="true"></span>Atendimento em casa · Vitória da Conquista</p>
+      <h1 class="rv mt-6 text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] font-semibold text-marinho-900" style="--d:.06s">Cuidado de saúde<br><span class="it text-coral-700">no conforto</span> do lar.</h1>
+      <p class="rv mt-7 max-w-[46ch] text-lg text-tinta-suave leading-relaxed" style="--d:.14s">Enfermagem, visitas médicas, cuidadores, reabilitação e cuidados paliativos, com profissionais que vão até você. Para quem cuida de pais, avós ou de alguém que precisa de apoio em casa.</p>
+      <div class="rv mt-9 flex flex-col sm:flex-row gap-3" style="--d:.22s">
+        <a href="#servicos" class="btn inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full bg-marinho-900 hover:bg-marinho-700 text-white font-bold">Ver os serviços<i data-lucide="arrow-down" class="h-5 w-5" aria-hidden="true"></i></a>
+        <a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full border border-marinho-900/20 hover:border-marinho-900 text-marinho-900 font-bold bg-white/60"><i data-lucide="message-circle" class="h-5 w-5 text-zap" aria-hidden="true"></i>Falar com um consultor</a>
+      </div>
+      <ul class="rv mt-10 grid grid-cols-3 max-w-md divide-x divide-linha border-y border-linha text-sm text-tinta-suave" style="--d:.3s">
+        <li class="py-4 pr-3"><i data-lucide="footprints" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">Sem deslocamento</span></li>
+        <li class="py-4 px-3"><i data-lucide="clock-4" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">No horário combinado</span></li>
+        <li class="py-4 pl-3"><i data-lucide="badge-check" class="h-5 w-5 text-coral-700" aria-hidden="true"></i><span class="mt-2 block font-semibold text-marinho-900">Profissionais habilitados</span></li>
+      </ul>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[440px] lg:max-w-none">
+      <div class="rv relative ml-auto w-[86%] aspect-[4/5] overflow-hidden sombra" style="border-radius: 999px 999px 32px 32px; --d:.18s">
+        <img src="assets/hero-medico.jpg" alt="Médico auscultando uma paciente durante o atendimento" class="absolute inset-0 h-full w-full object-cover" style="object-position: 74% 50%" width="1200" height="1600" fetchpriority="high">
+      </div>
+      <div class="flutua absolute left-0 top-[16%] rounded-2xl bg-white/95 backdrop-blur px-4 py-3.5 sombra flex items-center gap-3 max-w-[230px]" style="--d:.4s">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-coral-50 text-coral-700"><i data-lucide="house-heart" class="h-5 w-5" aria-hidden="true"></i></span>
+        <p class="text-sm leading-snug text-tinta-suave"><span class="block font-display font-semibold text-marinho-900 text-base">Equipe em casa</span>médico, enfermagem e terapias</p>
+      </div>
+      <div class="flutua absolute left-[6%] bottom-[8%] rounded-2xl bg-marinho-900 text-white px-5 py-4 sombra max-w-[250px] on-dark" style="--d:1.4s">
+        <p class="it text-[1.35rem] leading-snug">“Cuidar de quem sempre cuidou de você também é uma forma de amor.”</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- duas portas -->
+  <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pb-16 lg:pb-24 grid md:grid-cols-2 gap-4">
+    <button type="button" data-tipo="internacao" aria-pressed="false" class="porta rv group relative text-left rounded-[28px] border border-linha bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5" style="--d:.05s">
+      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-coral-50 text-coral-700"><i data-lucide="house-plus" class="h-6 w-6" aria-hidden="true"></i></span>
+      <span class="flex-1">
+        <span class="eyebrow block text-tinta-suave">Cuidado contínuo</span>
+        <span class="mt-2 block font-display font-semibold text-2xl sm:text-[1.7rem] text-marinho-900 leading-tight">Internação domiciliar</span>
+        <span class="mt-2 block text-tinta-suave leading-relaxed">Plantão de enfermagem, cuidado integral, programas para idosos e cuidados paliativos.</span>
+      </span>
+      <span class="seta absolute right-6 top-6 sm:static grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha text-marinho-900"><i data-lucide="arrow-right" class="h-5 w-5" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" data-tipo="assistencia" aria-pressed="false" class="porta rv group relative text-left rounded-[28px] border border-linha bg-white p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5" style="--d:.12s">
+      <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#EAF4FB] text-marinho-800"><i data-lucide="stethoscope" class="h-6 w-6" aria-hidden="true"></i></span>
+      <span class="flex-1">
+        <span class="eyebrow block text-tinta-suave">Atendimentos pontuais</span>
+        <span class="mt-2 block font-display font-semibold text-2xl sm:text-[1.7rem] text-marinho-900 leading-tight">Assistência domiciliar</span>
+        <span class="mt-2 block text-tinta-suave leading-relaxed">Medicação, curativos, visita médica, fisioterapia, nutrição e adaptação da casa.</span>
+      </span>
+      <span class="seta absolute right-6 top-6 sm:static grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha text-marinho-900"><i data-lucide="arrow-right" class="h-5 w-5" aria-hidden="true"></i></span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ CATÁLOGO ============ -->
+<section id="servicos" class="relative bg-marfim-2/60 border-t border-linha">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pt-16 lg:pt-24">
+    <div class="grid lg:grid-cols-[1fr_auto] gap-6 items-end">
+      <div>
+        <p class="rv eyebrow text-coral-700 flex items-center gap-3"><span class="h-px w-8 bg-coral-700/60" aria-hidden="true"></span>Nossos serviços</p>
+        <h2 class="rv mt-5 text-[2.1rem] sm:text-5xl font-semibold text-marinho-900 leading-[1.05]" style="--d:.06s">Tudo o que o cuidado <span class="it text-coral-700">em casa</span> pede.</h2>
+      </div>
+      <p class="rv max-w-[36ch] text-tinta-suave leading-relaxed" style="--d:.12s">Toque em um serviço para ver o que está incluso. Os valores são informados no orçamento, de acordo com cada caso.</p>
+    </div>
+  </div>
+
+  <!-- barra fixa: abas de categoria + busca -->
+  <div id="barra" class="sticky top-0 z-30 mt-12 bg-marfim/85 backdrop-blur-xl border-y border-linha">
+    <div class="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 flex items-center gap-3 h-16">
+      <div class="relative min-w-0 flex-1 -ml-5 sm:ml-0 h-full">
+        <div id="cats" class="trilho relative flex h-full items-stretch overflow-x-auto pl-5 sm:pl-0 pr-6" role="group" aria-label="Filtrar por categoria"></div>
+      </div>
+      <button id="abre-busca" type="button" aria-label="Buscar um serviço" aria-expanded="false" aria-controls="caixa-busca" class="btn grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha bg-white text-marinho-900 hover:border-marinho-900"><i data-lucide="search" class="h-[18px] w-[18px]" aria-hidden="true"></i></button>
+      <div id="caixa-busca" class="busca-caixa absolute inset-y-0 left-5 right-5 sm:left-6 sm:right-6 lg:left-8 lg:right-8 flex items-center gap-3 bg-marfim">
+        <i data-lucide="search" class="h-5 w-5 shrink-0 text-coral-700" aria-hidden="true"></i>
+        <label for="busca" class="sr-only">Buscar serviço</label>
+        <input id="busca" type="search" placeholder="Busque por curativo, fisioterapia, cuidador…" autocomplete="off" class="min-w-0 flex-1 h-full bg-transparent font-display text-lg sm:text-xl text-marinho-900 placeholder:text-tinta-suave/70 focus:outline-none">
+        <button id="fecha-busca" type="button" aria-label="Fechar busca" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha bg-white text-marinho-900 hover:border-marinho-900 transition-colors"><i data-lucide="x" class="h-[18px] w-[18px]" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pb-20 lg:pb-28">
+    <div class="pt-6 flex flex-wrap items-center justify-between gap-3">
+      <p id="status" class="text-sm text-tinta-suave" aria-live="polite"></p>
+      <button id="limpar" type="button" class="hidden inline-flex items-center gap-1.5 min-h-11 text-sm font-semibold text-marinho-900"><i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>Limpar filtros</button>
+    </div>
+
+    <div id="lista"></div>
+
+    <div id="vazio" class="hidden mt-8 rounded-[28px] border border-linha bg-white p-10 text-center">
+      <p class="it text-3xl text-marinho-900">Não encontramos esse serviço.</p>
+      <p class="mt-3 text-tinta-suave">Pergunte a um consultor: podemos verificar se o atendimento está disponível.</p>
+      <a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn mt-6 inline-flex items-center gap-2 min-h-12 px-7 rounded-full bg-zap text-white font-bold"><i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>Perguntar pelo WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO CONTRATAR ============ -->
+<section id="como-contratar" class="bg-white border-t border-linha">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-20 lg:py-28">
+    <p class="rv eyebrow text-coral-700 flex items-center gap-3"><span class="h-px w-8 bg-coral-700/60" aria-hidden="true"></span>Como contratar</p>
+    <h2 class="rv mt-5 max-w-[20ch] text-[2.1rem] sm:text-5xl font-semibold text-marinho-900 leading-[1.05]" style="--d:.06s">Simples, do primeiro contato <span class="it text-coral-700">à primeira visita.</span></h2>
+    <ol class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
+      <li class="rv border-t border-marinho-900 pt-6"><span class="it text-4xl text-coral-700">01</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Escolha o serviço</h3><p class="mt-2 text-tinta-suave leading-relaxed">Encontre o atendimento nesta página ou descreva a necessidade para um consultor.</p></li>
+      <li class="rv border-t border-linha pt-6" style="--d:.08s"><span class="it text-4xl text-coral-700">02</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Peça o orçamento</h3><p class="mt-2 text-tinta-suave leading-relaxed">Pelo WhatsApp, com a mensagem já preenchida com o nome do serviço.</p></li>
+      <li class="rv border-t border-linha pt-6" style="--d:.16s"><span class="it text-4xl text-coral-700">03</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Confira as condições</h3><p class="mt-2 text-tinta-suave leading-relaxed">O que está incluso, a disponibilidade e se é preciso uma avaliação antes.</p></li>
+      <li class="rv border-t border-linha pt-6" style="--d:.24s"><span class="it text-4xl text-coral-700">04</span><h3 class="mt-4 font-display font-semibold text-xl text-marinho-900">Confirme e agende</h3><p class="mt-2 text-tinta-suave leading-relaxed">O profissional vai até a residência no dia e horário combinados.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ AVISOS + CTA ============ -->
+<section id="informacoes" class="bg-marfim border-t border-linha">
+  <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-20 lg:py-24 grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start">
+    <div class="rv">
+      <h2 class="font-display font-semibold text-2xl text-marinho-900">Informações importantes</h2>
+      <ul class="mt-6 divide-y divide-linha border-y border-linha text-tinta-suave leading-relaxed">
+        <li class="py-4">A mensalidade do Cartão Saúde e Vida não inclui automaticamente os serviços desta página. Eles são contratados à parte.</li>
+        <li class="py-4">Medicamentos, materiais e itens adicionais podem ter cobrança separada, conforme o serviço.</li>
+        <li class="py-4">Disponibilidade, área de atendimento e deslocamento são confirmados no orçamento.</li>
+        <li class="py-4">Alguns serviços dependem de prescrição médica ou de avaliação prévia.</li>
+      </ul>
+      <p class="mt-6 flex items-center gap-2 text-sm font-semibold text-marinho-900"><i data-lucide="shield-check" class="h-4 w-4 shrink-0 text-coral-700" aria-hidden="true"></i>O Cartão Saúde e Vida é um cartão de benefícios e descontos. Não é plano de saúde.</p>
+    </div>
+    <div class="rv relative overflow-hidden rounded-[32px] bg-marinho-900 text-white p-8 sm:p-12 on-dark" style="--d:.1s">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full border border-coral-500/30" aria-hidden="true"></div>
+      <p class="eyebrow text-coral-400">Atendimento personalizado</p>
+      <h2 class="mt-5 text-3xl sm:text-[2.6rem] font-semibold leading-[1.08]">Não sabe por onde <span class="it text-coral-400">começar?</span></h2>
+      <p class="mt-5 text-lg text-white/75 max-w-[40ch] leading-relaxed">Conte a situação de quem precisa de cuidado. Um consultor indica o atendimento mais adequado.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn flex-auto inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full bg-coral-500 hover:bg-coral-400 text-marinho-900 font-bold"><i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>Falar no WhatsApp</a>
+        <a href="tel:+5577991710040" class="btn flex-auto inline-flex items-center justify-center gap-2 min-h-14 px-8 rounded-full border border-white/25 hover:border-white text-white font-bold"><i data-lucide="phone" class="h-5 w-5" aria-hidden="true"></i>(77) 99171-0040</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contato" class="text-white on-dark">
+  <div class="bg-marinho-950">
+    <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 py-14 grid md:grid-cols-3 gap-10">
+      <div>
+        <a href="index.html" class="inline-flex items-center gap-3" aria-label="Saúde Vida Sudoeste — voltar ao início">
+          <img src="assets/logo.png" alt="" width="52" height="52" class="h-13 w-13 rounded-full ring-1 ring-white/15" style="height:52px;width:52px">
+          <span class="font-display font-bold text-xl leading-none">Saúde Vida <span class="text-coral-500">Sudoeste</span></span>
+        </a>
+        <p class="mt-5 text-white/70 max-w-[34ch] leading-relaxed">Cuidando de você e da sua família com atendimento personalizado e humanizado.</p>
+      </div>
+      <div>
+        <p class="eyebrow text-white/50">Contato</p>
+        <a href="tel:+5577991710040" class="mt-4 flex items-center gap-3 font-semibold text-lg hover:text-coral-400 transition-colors"><i data-lucide="phone" class="h-5 w-5 text-coral-500" aria-hidden="true"></i>(77) 99171-0040</a>
+        <a href="https://www.instagram.com/saudevidasudoeste/" target="_blank" rel="noopener" class="mt-3 flex items-center gap-3 text-white/80 hover:text-white transition-colors"><i data-lucide="instagram" class="h-5 w-5 text-coral-500" aria-hidden="true"></i>@saudevidasudoeste</a>
+      </div>
+      <div>
+        <p class="eyebrow text-white/50">Endereço</p>
+        <p class="mt-4 flex gap-3 text-white/80 leading-relaxed"><i data-lucide="map-pin" class="h-5 w-5 mt-0.5 shrink-0 text-coral-500" aria-hidden="true"></i><span>Av. Jorge Teixeira, 68, sala 206<br>Candeias, Vitória da Conquista – BA<br>CEP 45028-060</span></p>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-6 text-sm text-white/50 leading-relaxed">
+        <p>O Cartão Saúde e Vida é um cartão de benefícios e descontos, e não um plano de saúde. Os serviços domiciliares são contratados à parte, mediante orçamento, avaliação e disponibilidade.</p>
+        <p class="mt-3 text-white/40">© <span id="ano">2026</span> Saúde Vida Sudoeste. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a data-msg="geral" href="https://wa.me/5577991710040" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp" class="zap-pulso fixed bottom-4 right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-zap text-white hover:scale-105 transition-transform"><i data-lucide="message-circle" class="h-6 w-6" aria-hidden="true"></i></a>
+
+<!-- ============ PAINEL LATERAL (detalhe) ============ -->
+<dialog id="dlg" aria-labelledby="dlg-titulo">
+  <div class="painel flex h-full flex-col bg-marfim shadow-2xl">
+    <div class="flex items-center justify-between gap-4 border-b border-linha px-6 sm:px-8 h-16 shrink-0">
+      <p id="dlg-cat" class="eyebrow text-tinta-suave truncate"></p>
+      <button id="dlg-fechar" class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-linha hover:border-marinho-900 bg-white transition-colors" aria-label="Fechar"><i data-lucide="x" class="h-5 w-5" aria-hidden="true"></i></button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-6 sm:px-8 py-8">
+      <span id="dlg-ico" class="grid h-14 w-14 place-items-center rounded-full bg-coral-50 text-coral-700"></span>
+      <h3 id="dlg-titulo" class="mt-6 font-display font-semibold text-[2rem] leading-[1.1] text-marinho-900"></h3>
+      <div id="dlg-corpo"></div>
+    </div>
+    <div class="shrink-0 border-t border-linha bg-white px-5 sm:px-8 py-4 sm:py-5 flex gap-3">
+      <a id="dlg-zap" href="https://wa.me/5577991710040" target="_blank" rel="noopener" class="btn flex-1 inline-flex items-center justify-center gap-2 min-h-14 px-6 rounded-full bg-zap hover:bg-[#0B6233] text-white font-bold"><i data-lucide="message-circle" class="h-5 w-5" aria-hidden="true"></i>Solicitar orçamento</a>
+      <a href="tel:+5577991710040" aria-label="Ligar" class="btn inline-flex items-center justify-center gap-2 min-h-14 px-5 sm:px-6 rounded-full border border-linha hover:border-marinho-900 text-marinho-900 font-bold"><i data-lucide="phone" class="h-5 w-5" aria-hidden="true"></i><span class="hidden sm:inline">Ligar</span></a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  /* ================= CATÁLOGO =================
+     tipo: "internacao" (cuidado contínuo) ou "assistencia" (pontual)
+     nivel: programas exibidos como níveis lado a lado (o último marcado com "top" ganha destaque) */
+  const CATS = [
+    { id: 'enfermagem',  nome: 'Enfermagem',             titulo: 'Enfermagem e procedimentos', ico: 'syringe',        desc: 'Procedimentos feitos por auxiliar, técnico ou enfermeiro, com materiais e orientação à família.' },
+    { id: 'medico',      nome: 'Médico em casa',         titulo: 'Médico em casa',             ico: 'stethoscope',    desc: 'Consultas no domicílio para quem tem dificuldade de se deslocar.' },
+    { id: 'programas',   nome: 'Programas',       titulo: 'Programas de acompanhamento', ico: 'heart-pulse',   desc: 'Acompanhamento mensal para idosos com doenças crônicas, para manter a estabilidade clínica e evitar internações.' },
+    { id: 'paliativos',  nome: 'Paliativos',             titulo: 'Cuidados paliativos',        ico: 'hand-heart',     desc: 'Conforto, dignidade e qualidade de vida, com equipe multiprofissional e apoio à família.' },
+    { id: 'cuidadores',  nome: 'Cuidadores',             titulo: 'Cuidadores e cuidado integral', ico: 'hand-helping', desc: 'Companhia e apoio nas atividades do dia a dia, do turno ao cuidado integral.' },
+    { id: 'reabilitacao',nome: 'Reabilitação', titulo: 'Reabilitação e nutrição',   ico: 'person-standing', desc: 'Fisioterapia e nutrição no domicílio, com plano individualizado.' },
+    { id: 'respiratorio',nome: 'Equipamentos',           titulo: 'Equipamentos e suporte respiratório', ico: 'wind',  desc: 'Oxigênio, ventilação, mobiliário e materiais para o cuidado em casa.' },
+    { id: 'casa',        nome: 'Casa segura',            titulo: 'Casa segura',                ico: 'house',          desc: 'Adaptações e monitoramento para mais autonomia e menos risco de quedas.' }
+  ];
+
+  const S = [
+    /* Enfermagem */
+    { cat: 'enfermagem', tipo: 'assistencia', ico: 'syringe', nome: 'Aplicação de medicação injetável',
+      resumo: 'Subcutânea, intramuscular ou endovenosa, inclusive antibiótico injetável.',
+      texto: 'Um auxiliar ou técnico de enfermagem vai até a residência para aplicar a medicação prescrita pelo médico, por via subcutânea, intramuscular ou endovenosa.',
+      inclui: ['Profissional de enfermagem no domicílio', 'Materiais necessários para a aplicação'],
+      obs: 'O medicamento não está incluso. É preciso apresentar a prescrição médica. A aplicação de ferro endovenoso é um serviço à parte.' },
+    { cat: 'enfermagem', tipo: 'assistencia', ico: 'droplet', nome: 'Administração de ferro endovenoso',
+      resumo: 'Reposição de ferro na veia, em casa, conforme prescrição médica.',
+      texto: 'Aplicação de ferro por via endovenosa no domicílio, com acompanhamento de profissional de enfermagem durante a infusão.',
+      inclui: ['Profissional de enfermagem durante todo o procedimento', 'Materiais para a infusão'],
+      obs: 'Necessita de prescrição médica. Consulte se o medicamento está incluso no orçamento.' },
+    { cat: 'enfermagem', tipo: 'assistencia', ico: 'bandage', nome: 'Curativos',
+      resumo: 'Tratamento de feridas e lesões, com supervisão de enfermeiro.',
+      texto: 'Acompanhamento de pacientes com feridas ou lesões. Os curativos são feitos por auxiliar ou técnico de enfermagem, com supervisão periódica de um enfermeiro, que avalia a evolução da lesão.',
+      inclui: ['Realização dos curativos no domicílio', 'Supervisão de enfermeiro', 'Materiais de rotina'],
+      obs: 'Coberturas especiais podem ser cobradas à parte, conforme o tipo de lesão.' },
+    { cat: 'enfermagem', tipo: 'assistencia', ico: 'pipette', nome: 'Passagem de sonda',
+      resumo: 'Colocação ou troca de sonda feita por enfermeiro.',
+      texto: 'Passagem ou troca de sonda (para alimentação ou vesical) realizada por enfermeiro no domicílio, com orientação à família sobre os cuidados diários.',
+      inclui: ['Enfermeiro no domicílio', 'Orientação aos familiares'], obs: 'Depende de indicação médica.' },
+    { cat: 'enfermagem', tipo: 'assistencia', ico: 'bath', nome: 'Banho assistido',
+      resumo: 'Banho no leito ou assistido, com segurança e privacidade.',
+      texto: 'Higiene corporal para pacientes acamados ou com mobilidade reduzida, feita por profissional preparado, com cuidado para evitar quedas e lesões de pele.',
+      inclui: ['Profissional no domicílio', 'Cuidados com a pele e mudança de posição'] },
+    { cat: 'enfermagem', tipo: 'assistencia', ico: 'clipboard-plus', nome: 'Visita de enfermeiro',
+      resumo: 'Avaliação, orientação e acompanhamento do paciente.',
+      texto: 'O enfermeiro avalia o paciente em casa, verifica sinais vitais, revisa medicações e cuidados, e orienta a família e os cuidadores.',
+      inclui: ['Avaliação de enfermagem', 'Orientação à família e aos cuidadores'] },
+    { cat: 'enfermagem', tipo: 'internacao', ico: 'clock-4', nome: 'Plantão de técnico de enfermagem',
+      resumo: 'Técnico de enfermagem na residência em plantões de até 24 horas.',
+      texto: 'Presença contínua de técnico de enfermagem para pacientes que precisam de cuidados frequentes: medicações, sinais vitais, higiene, alimentação e mudança de posição.',
+      inclui: ['Plantões de 12 ou 24 horas, conforme a necessidade', 'Registro dos cuidados realizados'] },
+
+    /* Médico */
+    { cat: 'medico', tipo: 'assistencia', ico: 'stethoscope', nome: 'Visita médica generalista',
+      resumo: 'Consulta com médico clínico no domicílio.',
+      texto: 'Atendimento médico em casa para avaliação clínica, ajuste de medicações, solicitação de exames e orientação.',
+      inclui: ['Consulta médica no domicílio', 'Prescrição e pedidos de exames quando necessário'] },
+    { cat: 'medico', tipo: 'assistencia', ico: 'baby', nome: 'Pediatria em casa',
+      resumo: 'Atendimento ao bebê e à criança sem tirar a família de casa.',
+      texto: 'Visita de pediatra no domicílio para avaliação e acompanhamento do bebê e da criança.',
+      inclui: ['Avaliação pediátrica no domicílio', 'Orientação aos pais'] },
+    { cat: 'medico', tipo: 'assistencia', ico: 'heart', nome: 'Obstetrícia e pós-parto',
+      resumo: 'Apoio à gestante e à mãe nas primeiras semanas.',
+      texto: 'Acompanhamento da gestante e da mãe nas primeiras semanas após o parto, com orientações sobre amamentação, recuperação e cuidados com o recém-nascido.',
+      inclui: ['Visita domiciliar', 'Orientação à mãe e à família'] },
+
+    /* Programas */
+    { cat: 'programas', tipo: 'internacao', ico: 'heart-pulse', nivel: 'Nível 1', nome: 'Bem-Estar Sênior',
+      resumo: 'Para idosos independentes ou com dependência parcial nas atividades do dia a dia.',
+      texto: 'Programa mensal para manter a estabilidade clínica, acompanhar exames e evitar internações hospitalares.',
+      inclui: ['Visita médica mensal (ou teleconsulta)', 'Visita de enfermeiro mensal (ou teleconsulta)', 'Telemonitoramento semanal', 'Central de urgência médica 24 horas'],
+      obs: 'Programa contratado mensalmente.' },
+    { cat: 'programas', tipo: 'internacao', ico: 'heart-pulse', nivel: 'Nível 2', top: true, nome: 'Bem-Estar Sênior',
+      resumo: 'Para idosos com dependência total nas atividades do dia a dia.',
+      texto: 'Acompanhamento médico e de enfermagem mais frequente, para manter a estabilidade clínica e evitar internações hospitalares.',
+      inclui: ['Visita médica quinzenal (ou teleconsulta)', 'Visita de enfermeiro quinzenal (ou teleconsulta)', 'Telemonitoramento semanal', 'Central de urgência médica 24 horas'],
+      obs: 'Programa contratado mensalmente.' },
+    { cat: 'programas', tipo: 'internacao', ico: 'bed', nome: 'Pós-operatório em casa',
+      resumo: 'Recuperação de cirurgia em casa, com acompanhamento profissional.',
+      texto: 'Cuidados após a alta hospitalar: curativos, medicações, controle da dor, sinais de alerta e orientação para a recuperação.',
+      inclui: ['Cuidados de enfermagem conforme a cirurgia', 'Orientação ao paciente e à família'] },
+
+    /* Paliativos */
+    { cat: 'paliativos', tipo: 'internacao', ico: 'hand-heart', nivel: 'Essencial', nome: 'Cuidado Paliativo',
+      resumo: 'Acompanhamento multiprofissional para conforto e qualidade de vida.',
+      texto: 'Plano de cuidados individualizado, com equipe multiprofissional e apoio à família.',
+      inclui: ['Atendimento médico e de enfermagem mensal', 'Psicologia até quinzenal', 'Nutrição mensal', 'Assistência social até quinzenal', 'Avaliação de fisioterapia e/ou fonoaudiologia, se necessário', 'Orientação aos familiares e telemonitoramento'] },
+    { cat: 'paliativos', tipo: 'internacao', ico: 'hand-heart', nivel: 'Avançado', nome: 'Cuidado Paliativo',
+      resumo: 'Atenção intensiva com acolhimento, para casos de maior complexidade.',
+      texto: 'Monitoramento frequente, suporte multiprofissional e plano terapêutico integrado, tudo no conforto do lar.',
+      inclui: ['Atendimento médico e de enfermagem até semanal', 'Psicologia e assistência social até quinzenais', 'Nutrição mensal', 'Avaliação de fisioterapia e/ou fonoaudiologia, se necessário', 'Plano de cuidados individualizado', 'Orientação aos familiares e telemonitoramento'] },
+    { cat: 'paliativos', tipo: 'internacao', ico: 'hand-heart', nivel: 'Exclusivo', top: true, nome: 'Cuidado Paliativo',
+      resumo: 'O nível mais completo de cuidado domiciliar, para momentos que exigem atenção total.',
+      texto: 'Técnico de enfermagem por até 24 horas, equipe especializada e estrutura de alta complexidade em casa.',
+      inclui: ['Técnico de enfermagem por até 24 horas', 'Atendimento médico e de enfermagem até semanal', 'Psicologia, nutrição e assistência social até quinzenais', 'Fisioterapia e fonoaudiologia até 3 vezes por semana', 'Materiais, mobiliário e equipamentos, como os de oxigenioterapia', 'Plano de cuidados individualizado e telemonitoramento'] },
+
+    /* Cuidadores */
+    { cat: 'cuidadores', tipo: 'internacao', ico: 'hand-helping', nome: 'Cuidadores de idosos',
+      resumo: 'Companhia e ajuda no dia a dia, por turno ou período integral.',
+      texto: 'Cuidador para apoiar o idoso na higiene, alimentação, locomoção, medicações nos horários certos e companhia, com mais tranquilidade para a família.',
+      inclui: ['Escalas por turno, diárias ou integrais', 'Apoio nas atividades de vida diária'] },
+    { cat: 'cuidadores', tipo: 'internacao', ico: 'shield-plus', nome: 'Cuidado integral',
+      resumo: 'Cuidado contínuo e completo para pacientes com alta dependência.',
+      texto: 'Combinação de cuidadores, enfermagem e acompanhamento profissional para pacientes que precisam de assistência o tempo todo.',
+      inclui: ['Escala de profissionais conforme o plano', 'Acompanhamento de enfermagem'] },
+    { cat: 'cuidadores', tipo: 'assistencia', ico: 'eye', nome: 'Cuidado supervisionado',
+      resumo: 'Cuidador acompanhado por supervisão de enfermagem.',
+      texto: 'Cuidado no dia a dia com supervisão periódica de enfermeiro, que acompanha a evolução do paciente e orienta o cuidador.',
+      inclui: ['Cuidador no domicílio', 'Supervisão periódica de enfermeiro'] },
+    { cat: 'cuidadores', tipo: 'internacao', ico: 'users', nome: 'Equipe multiprofissional',
+      resumo: 'Médico, enfermagem, fisioterapia, nutrição, psicologia e fono.',
+      texto: 'Montagem de uma equipe de várias áreas da saúde para atender o paciente em casa, com um plano de cuidados único.',
+      inclui: ['Plano de Atenção Domiciliar', 'Profissionais conforme a necessidade'] },
+
+    /* Reabilitação */
+    { cat: 'reabilitacao', tipo: 'assistencia', ico: 'person-standing', nome: 'Fisioterapia domiciliar',
+      resumo: 'Reabilitação motora e respiratória em casa.',
+      texto: 'Sessões de fisioterapia no domicílio para recuperar movimentos, força e equilíbrio, prevenir quedas e apoiar a função respiratória.',
+      inclui: ['Avaliação inicial', 'Sessões no domicílio conforme o plano'] },
+    { cat: 'reabilitacao', tipo: 'assistencia', ico: 'apple', nome: 'Nutricionista em casa',
+      resumo: 'Plano alimentar individualizado, com reavaliações.',
+      texto: 'O nutricionista avalia o paciente e monta um plano alimentar de acordo com as necessidades de cada um. A frequência das visitas é definida na avaliação inicial, com reavaliações ao longo do tratamento.',
+      inclui: ['Avaliação nutricional', 'Plano alimentar personalizado', 'Reavaliações periódicas'] },
+    { cat: 'reabilitacao', tipo: 'assistencia', ico: 'utensils', nome: 'Dietas e suporte nutricional',
+      resumo: 'Dietas especiais e alimentação por sonda com orientação.',
+      texto: 'Orientação e acompanhamento de dietas especiais e de alimentação enteral (por sonda), para manter o paciente bem nutrido em casa.',
+      inclui: ['Orientação sobre preparo e administração', 'Acompanhamento nutricional'] },
+
+    /* Equipamentos */
+    { cat: 'respiratorio', tipo: 'internacao', ico: 'wind', nome: 'Suporte de oxigenioterapia',
+      resumo: 'Oxigênio em casa, com equipamento e orientação de uso.',
+      texto: 'Fornecimento e instalação de equipamentos de oxigênio no domicílio, com orientação ao paciente e à família sobre o uso seguro.',
+      inclui: ['Equipamento de oxigênio', 'Instalação e orientação de uso'], obs: 'Necessita de prescrição médica.' },
+    { cat: 'respiratorio', tipo: 'internacao', ico: 'activity', nome: 'Suporte ventilatório',
+      resumo: 'Ventilação assistida em casa, com acompanhamento.',
+      texto: 'Equipamentos de suporte ventilatório no domicílio, com acompanhamento profissional e treinamento dos cuidadores.',
+      inclui: ['Equipamento de suporte ventilatório', 'Acompanhamento e treinamento'], obs: 'Necessita de prescrição e avaliação médica.' },
+    { cat: 'respiratorio', tipo: 'internacao', ico: 'bed-double', nome: 'Equipamentos e mobiliário',
+      resumo: 'Cama hospitalar, cadeira de rodas e outros itens.',
+      texto: 'Locação ou fornecimento de equipamentos e mobiliário para dar mais conforto e segurança ao paciente e a quem cuida dele.',
+      inclui: ['Entrega e montagem na residência'] },
+    { cat: 'respiratorio', tipo: 'assistencia', ico: 'pill', nome: 'Materiais e medicamentos',
+      resumo: 'Materiais de enfermagem e medicamentos entregues em casa.',
+      texto: 'Fornecimento de materiais de enfermagem e medicamentos prescritos, para que o cuidado em casa não seja interrompido.',
+      inclui: ['Entrega no domicílio'], obs: 'Medicamentos dependem de prescrição médica.' },
+
+    /* Casa segura */
+    { cat: 'casa', tipo: 'assistencia', ico: 'house', nome: 'Adaptação residencial para idosos',
+      resumo: 'Quarto e banheiro mais seguros, para prevenir quedas.',
+      texto: 'Avaliação da casa e adaptação de quarto e banheiro, com itens como barras de apoio e pisos antiderrapantes, para dar mais autonomia e segurança ao idoso.',
+      inclui: ['Avaliação do ambiente', 'Projeto e instalação das adaptações'] },
+    { cat: 'casa', tipo: 'assistencia', ico: 'monitor-smartphone', nome: 'Monitoramento e apoio ao cuidador',
+      resumo: 'Aparelhos que ajudam a acompanhar o idoso à distância.',
+      texto: 'Instalação e configuração de aparelhos de monitoramento que avisam a família ou o cuidador em situações de risco.',
+      inclui: ['Aparelhos', 'Instalação e configuração'] }
+  ];
+
+  /* ================= PÁGINA ================= */
+  lucide.createIcons();
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ZAP = 'https://wa.me/5577991710040?text=';
+  const nomeCompleto = s => s.nivel ? `${s.nome} ${s.nivel}` : s.nome;
+  const msgServico = s => ZAP + encodeURIComponent(`Olá! Gostaria de um orçamento de atendimento em casa: ${nomeCompleto(s)}.`);
+  document.querySelectorAll('[data-msg="geral"]').forEach(a => a.href = ZAP + encodeURIComponent('Olá! Quero saber mais sobre os serviços de atendimento em casa.'));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  const ico = (n, c) => `<i data-lucide="${n}" class="${c}" aria-hidden="true"></i>`;
+
+
+  /* header some ao descer; barra de filtros desce quando o header aparece */
+  /* menu mobile */
+  const btn = document.getElementById('menu-btn'), menu = document.getElementById('menu-mobile');
+  btn.addEventListener('click', () => { const open = menu.classList.toggle('hidden') === false; btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); });
+  menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menu'); } });
+
+  /* destaca no menu a seção visível */
+  const secoes = ['inicio', 'servicos', 'como-contratar', 'informacoes', 'contato'].map(id => document.getElementById(id));
+  function spy() {
+    const y = scrollY + innerHeight * .35; let atual = 'inicio';
+    secoes.forEach(sec => { if (sec.offsetTop <= y) atual = sec.id; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) atual = 'contato';
+    document.querySelectorAll('.spy').forEach(a => { const on = a.dataset.spy === atual; a.classList.toggle('ativo', on); on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', spy, { passive: true }); spy();
+
+  const topo = document.getElementById('topo'), barra = document.getElementById('barra'); let ultimo = 0;
+  function ajustaTopo() {
+    const y = scrollY, esconde = y > ultimo && y > 400 && menu.classList.contains('hidden');
+    topo.style.transform = esconde ? 'translateY(-130%)' : 'none';
+    barra.style.top = esconde ? '0px' : (innerWidth >= 640 ? '84px' : '72px');
+    ultimo = y;
+  }
+  addEventListener('scroll', ajustaTopo, { passive: true }); ajustaTopo();
+
+  /* reveal */
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  /* filtros */
+  let cat = 'todas', tipo = '', termo = '';
+  const elCats = document.getElementById('cats'), lista = document.getElementById('lista'), status = document.getElementById('status'), vazio = document.getElementById('vazio'), limpar = document.getElementById('limpar'), busca = document.getElementById('busca');
+
+  function desenhaCats() {
+    elCats.innerHTML = [{ id: 'todas', nome: 'Todos' }, ...CATS].map(c => {
+      return `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === cat}" class="aba shrink-0 inline-flex items-center px-3 text-[15px] font-semibold whitespace-nowrap">${esc(c.nome)}</button>`;
+    }).join('') + '<span id="indicador" aria-hidden="true"></span>';
+    document.querySelectorAll('[data-tipo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === tipo));
+    requestAnimationFrame(moveIndicador);
+  }
+  function moveIndicador() {
+    const sel = elCats.querySelector('.aba[aria-pressed=true]'), ind = document.getElementById('indicador');
+    if (!ind) return;
+    ind.style.opacity = sel ? 1 : 0;
+    if (sel) { ind.style.width = (sel.offsetWidth - 24) + 'px'; ind.style.transform = `translateX(${sel.offsetLeft + 12}px)`; }
+    const mais = elCats.scrollWidth - elCats.clientWidth - elCats.scrollLeft > 4;
+    elCats.parentElement.classList.toggle('tem-mais', mais);
+  }
+  elCats.addEventListener('scroll', moveIndicador, { passive: true });
+  addEventListener('resize', moveIndicador);
+  document.fonts && document.fonts.ready.then(moveIndicador);
+
+  const nivel = (s, i, todos) => {
+    const top = s.top;
+    return `<article class="nivel entra relative flex flex-col rounded-[28px] p-7 sm:p-8 ${top ? 'bg-marinho-900 text-white on-dark' : 'bg-white border border-linha'}" style="--d:${i * .07}s">
+      <div class="flex items-center justify-between gap-3"><p class="it text-[1.7rem] leading-none ${top ? 'text-coral-400' : 'text-coral-700'}">${esc(s.nivel)}</p>${top ? `<span class="eyebrow rounded-full bg-coral-500 text-marinho-900 px-3 py-1.5 !tracking-[.12em] text-[11px]">Mais completo</span>` : ''}</div>
+      <h4 class="mt-3 font-display font-semibold text-2xl leading-tight">${esc(s.nome)}</h4>
+      <p class="mt-3 leading-relaxed ${top ? 'text-white/75' : 'text-tinta-suave'}">${esc(s.resumo)}</p>
+      <ul class="mt-6 pt-6 border-t ${top ? 'border-white/15' : 'border-linha'} space-y-3 text-[15px] flex-1">${s.inclui.map(t => `<li class="flex gap-3">${ico('check', 'h-[18px] w-[18px] mt-0.5 shrink-0 ' + (top ? 'text-coral-400' : 'text-coral-700'))}<span class="${top ? 'text-white/90' : 'text-tinta'}">${esc(t)}</span></li>`).join('')}</ul>
+      ${s.obs ? `<p class="mt-5 text-sm ${top ? 'text-white/55' : 'text-tinta-suave'}">${esc(s.obs)}</p>` : ''}
+      <div class="mt-7 flex gap-2">
+        <a href="${msgServico(s)}" target="_blank" rel="noopener" class="btn flex-1 inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-full font-bold text-[15px] ${top ? 'bg-coral-500 hover:bg-coral-400 text-marinho-900' : 'bg-marinho-900 hover:bg-marinho-700 text-white'}">Solicitar orçamento</a>
+        <button type="button" data-serv="${S.indexOf(s)}" class="btn grid h-12 w-12 shrink-0 place-items-center rounded-full border ${top ? 'border-white/25 hover:border-white' : 'border-linha hover:border-marinho-900'}" aria-label="Detalhes: ${esc(nomeCompleto(s))}">${ico('plus', 'h-5 w-5')}</button>
+      </div>
+    </article>`;
+  };
+
+  const linha = (s, i) => `<li class="entra" style="--d:${Math.min(i, 8) * .04}s"><button type="button" data-serv="${S.indexOf(s)}" class="linha-serv w-full text-left grid grid-cols-[auto_1fr_auto] items-center gap-4 sm:gap-5 py-5 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-2xl">
+      <span class="grid h-12 w-12 place-items-center rounded-full border border-linha bg-white text-coral-700">${ico(s.ico, 'h-5 w-5')}</span>
+      <span class="min-w-0">
+        <span class="nome font-display font-semibold text-[1.15rem] sm:text-xl text-marinho-900 leading-snug pb-0.5">${esc(s.nome)}</span>
+        <span class="mt-1 block text-[15px] text-tinta-suave leading-snug">${esc(s.resumo)}</span>
+      </span>
+      <span class="seta grid h-10 w-10 place-items-center rounded-full border border-linha text-marinho-900">${ico('arrow-right', 'h-[18px] w-[18px]')}</span>
+    </button></li>`;
+
+  function render() {
+    const achados = S.filter(s => (cat === 'todas' || s.cat === cat) && (!tipo || s.tipo === tipo) &&
+      (!termo || termo.split(/\s+/).every(p => norm([s.nome, s.nivel, s.resumo, s.texto, ...(s.inclui || [])].join(' ')).includes(p))));
+    const grupos = CATS.map((c, n) => ({ c, n, itens: achados.filter(s => s.cat === c.id) })).filter(g => g.itens.length);
+    lista.innerHTML = grupos.map(({ c, n, itens }) => {
+      const niveis = itens.filter(s => s.nivel), rest = itens.filter(s => !s.nivel);
+      const largo = niveis.length > 0;
+      return `<section class="grid ${largo ? 'gap-8' : 'lg:grid-cols-[300px_1fr] gap-6 lg:gap-14'} py-12 lg:py-16 border-b border-linha last:border-0" aria-labelledby="cat-${c.id}">
+        <header class="${largo ? 'lg:grid lg:grid-cols-[300px_1fr] lg:gap-14 lg:items-end' : 'lg:sticky lg:top-44 self-start'}">
+          <div>
+          <p class="it text-2xl text-coral-700">${String(n + 1).padStart(2, '0')}</p>
+          <h3 id="cat-${c.id}" class="mt-2 font-display font-semibold text-[1.75rem] leading-[1.1] text-marinho-900">${esc(c.titulo)}</h3>
+          ${largo ? '</div><div>' : ''}
+          <p class="mt-3 text-tinta-suave leading-relaxed max-w-[52ch]">${esc(c.desc)}</p>
+          <p class="mt-4 text-sm font-semibold text-marinho-900/60">${itens.length} ${itens.length === 1 ? 'serviço' : 'serviços'}</p>
+          </div>
+        </header>
+        <div class="min-w-0">
+          ${niveis.length ? `<div class="grid ${niveis.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-4">${niveis.map(nivel).join('')}</div>` : ''}
+          ${rest.length ? `<ul class="${niveis.length ? 'mt-6 lg:ml-[354px]' : ''} divide-y divide-linha border-y border-linha">${rest.map(linha).join('')}</ul>` : ''}
+        </div>
+      </section>`;
+    }).join('');
+    vazio.classList.toggle('hidden', achados.length > 0);
+    const filtro = tipo ? (tipo === 'internacao' ? ' em internação domiciliar' : ' em assistência domiciliar') : '';
+    status.textContent = `${achados.length} ${achados.length === 1 ? 'serviço' : 'serviços'}${filtro}`;
+    limpar.classList.toggle('hidden', cat === 'todas' && !tipo && !termo);
+    lucide.createIcons();
+  }
+
+  const irParaLista = () => document.getElementById('servicos').scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' });
+  elCats.addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; tipo = ''; desenhaCats(); render(); lucide.createIcons(); const sel = elCats.querySelector('[aria-pressed=true]'); if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduz ? 'auto' : 'smooth' }); if (scrollY > lista.offsetTop) lista.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' }); });
+  busca.addEventListener('input', () => { termo = norm(busca.value); if (termo && cat !== 'todas') { cat = 'todas'; tipo = ''; desenhaCats(); } render(); });
+  const caixa = document.getElementById('caixa-busca'), abre = document.getElementById('abre-busca');
+  function busca_(aberta) {
+    caixa.classList.toggle('aberta', aberta); abre.setAttribute('aria-expanded', aberta); elCats.style.visibility = aberta ? 'hidden' : '';
+    if (aberta) { setTimeout(() => busca.focus(), 60); if (scrollY < lista.offsetTop - 200) irParaLista(); }
+    else { if (!busca.value) { termo = ''; render(); } abre.focus(); }
+  }
+  abre.addEventListener('click', () => busca_(true));
+  document.getElementById('fecha-busca').addEventListener('click', () => { busca.value = ''; termo = ''; render(); busca_(false); });
+  busca.addEventListener('keydown', e => { if (e.key === 'Escape') { busca.value = ''; termo = ''; render(); busca_(false); } });
+  limpar.addEventListener('click', () => { cat = 'todas'; tipo = ''; termo = ''; busca.value = ''; caixa.classList.remove('aberta'); abre.setAttribute('aria-expanded', false); elCats.style.visibility = ''; desenhaCats(); render(); lucide.createIcons(); });
+  document.querySelectorAll('[data-tipo]').forEach(b => b.addEventListener('click', () => {
+    tipo = tipo === b.dataset.tipo ? '' : b.dataset.tipo; cat = 'todas'; termo = ''; busca.value = '';
+    desenhaCats(); render(); lucide.createIcons(); if (tipo) irParaLista();
+  }));
+
+  /* painel lateral */
+  const dlg = document.getElementById('dlg');
+  lista.addEventListener('click', e => {
+    const b = e.target.closest('[data-serv]'); if (!b) return;
+    const s = S[+b.dataset.serv], c = CATS.find(x => x.id === s.cat);
+    document.getElementById('dlg-ico').innerHTML = ico(s.ico, 'h-6 w-6');
+    document.getElementById('dlg-cat').textContent = c.titulo;
+    document.getElementById('dlg-titulo').innerHTML = esc(s.nome) + (s.nivel ? ` <span class="it text-coral-700 font-normal">${esc(s.nivel)}</span>` : '');
+    document.getElementById('dlg-corpo').innerHTML =
+      `<p class="mt-2 eyebrow text-tinta-suave">${s.tipo === 'internacao' ? 'Internação domiciliar' : 'Assistência domiciliar'}</p>` +
+      `<p class="mt-6 text-lg text-tinta leading-relaxed">${esc(s.texto)}</p>` +
+      (s.inclui ? `<h4 class="mt-9 eyebrow text-marinho-900">O que está incluso</h4><ul class="mt-4 divide-y divide-linha border-y border-linha">${s.inclui.map(t => `<li class="flex gap-3 py-3.5 text-tinta">${ico('check', 'h-5 w-5 mt-0.5 shrink-0 text-coral-700')}<span>${esc(t)}</span></li>`).join('')}</ul>` : '') +
+      (s.obs ? `<p class="mt-7 flex gap-3 rounded-2xl bg-coral-50 p-5 text-[15px] text-marinho-900 leading-relaxed">${ico('info', 'h-5 w-5 mt-0.5 shrink-0 text-coral-700')}<span>${esc(s.obs)}</span></p>` : '') +
+      `<p class="mt-7 text-sm text-tinta-suave">Valores, disponibilidade e condições são informados no orçamento.</p>`;
+    document.getElementById('dlg-zap').href = msgServico(s);
+    lucide.createIcons();
+    dlg.showModal(); document.documentElement.style.overflow = 'hidden';
+  });
+  document.getElementById('dlg-fechar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+
+  desenhaCats(); render();
+</script>
+</body>
+</html>
