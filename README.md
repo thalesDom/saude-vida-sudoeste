@@ -1,15 +1,19 @@
-﻿# Saúde Vida Sudoeste — Cartão Saúde e Vida
+# Saúde Vida Sudoeste — Cartão Saúde e Vida
 
-Site de uma página (HTML + Tailwind CDN + JS puro).
+Site estático (HTML + Tailwind CDN + JS puro, ícones Lucide), publicado pelo GitHub Pages a partir da branch `main`.
+
+## Páginas
+
+- `index.html`: página principal (planos, especialidades, como funciona, dúvidas).
+- `atendimento-em-casa.html`: catálogo de serviços domiciliares (internação e assistência em casa), sem preços, com contratação pelo WhatsApp.
 
 ## Planos exibidos
 
-| | Pessoa Física | Pessoa Jurídica |
-|---|---|---|
-| Mensalidade | R$ 50,00 por mês | R$ 35,00 por empregado/mês |
-| Dependentes | Titular + até 4 | Empregado titular + até 4 |
-| Mínimo | 1 titular | 3 empregados titulares |
-| Mensalidade mínima | R$ 50,00 | R$ 105,00 por empresa |
+| | Empresarial | Familiar | Sênior | Home Care |
+|---|---|---|---|---|
+| Mensalidade | R$ 35,00 por empregado/mês | R$ 50,00 por mês | R$ 99,00 por mês | R$ 149,90 por mês |
+| Dependentes | Empregado titular + até 4 | Titular + até 4 | Informado pelo consultor | Informado pelo consultor |
+| Mínimo | 3 empregados (R$ 105,00/mês) | 1 titular | 1 titular | 1 titular |
 
 A adesão é feita por WhatsApp (77) 99171-0040, com mensagem pronta por modalidade (veja `MSG` no fim do `index.html`).
 
